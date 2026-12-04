@@ -15,7 +15,7 @@
     <meta property="og:title" content="Irina’s Yarn Magic — Авторські вироби ручної роботи">
     <meta property="og:description" content="Плюшеві іграшки амігурумі, в'язані рюкзаки та сумки-шопери, створені з любов'ю. Обирайте готові вироби або замовляйте свій дизайн!">
     <meta property="og:url" content="https://lissona29-dev.github.io/irinas.yarn.magic.com/">
-    <meta property="og:image" content="https://lissona29-dev.github.io/irinas.yarn.magic.com/ПУТЬ_К_ВАШЕМУ_ГЛАВНОМУ_ФОТО.jpg">
+    <meta property="og:image" content="https://lissona29-dev.github.io/irinas.yarn.magic.com/f1.jpeg">
     <!-- Подключаем красивые шрифты и иконки -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,6 +184,28 @@
         .wa-btn:hover { background-color: #1EBE5D; }
         .insta-btn { background-color: #E1306C; }
         .insta-btn:hover { background-color: #C13584; }
+
+        .story-link-btn {
+            background-color: #FFF4F0;
+            color: var(--primary-rose-hover);
+            border: 1px solid #E5CFC5;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .story-link-btn:hover {
+            background-color: var(--primary-rose);
+            color: white;
+            border-color: var(--primary-rose);
+            transform: translateY(-2px);
+        }
 
         .cart-btn {
             background-color: var(--primary-rose);
@@ -784,6 +806,7 @@
             <div class="logo-text">Irina’s Yarn Magic</div>
         </a>
         <div class="header-controls">
+            <a href="story.html" class="story-link-btn" id="txt-story-link"><i class="fa-solid fa-feather-pointed"></i> Історія</a>
             <a href="https://www.instagram.com/irina.s_yarn_magic_ankara?igsh=cmZ2bXFydm1reTR6" target="_blank" class="social-btn insta-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
             <a href="https://wa.me/380637391183" target="_blank" class="social-btn wa-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
             <button class="cart-btn" onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i> <span id="txt-cart-btn">Кошик</span> (<span id="cart-count">0</span>)</button>
@@ -937,6 +960,7 @@
 
         const translations = {
             tr: {
+                storyLink: 'Hikâyemiz',
                 heroTitle: 'Örgü Sihri ve Huzurlu Ürünler',
                 heroDesc: "Merhaba! Ben Irina. Sevgiyle el yapımı özel ürünler üretiyorum: örgü oyuncaklar, polyester ip çanta ve sırt çantaları, dantel peçeteler ve şık eşarplar.",
                 whyTitle: 'Neden Irina’s Yarn Magic?',
@@ -961,6 +985,7 @@
                 addToCart: 'Ekle', cartTitle: 'Sepetiniz', total: 'Toplam', currency: '₺', namePlaceholder: 'Adınız', commentPlaceholder: 'Sipariş notunuz (renk, ölçü vb.)', submitBtn: 'WhatsApp ile Sipariş Ver 💬', emptyCart: 'Sepetiniz boş!', handmadeBadge: 'El Yapımı'
             },
             ua: {
+                storyLink: 'Історія',
                 heroTitle: 'Магія пряжі та затишні речі',
                 heroDesc: "Вітаю! Мене звати Ірина. Я створюю унікальні вироби ручної роботи: в'язані іграшки, шопери та рюкзаки із поліефірного шнура, ажурні серветки та стильні косинки.",
                 whyTitle: 'Чому обирають Irina’s Yarn Magic',
@@ -987,6 +1012,7 @@
   addToCart: '+ Кошик', cartTitle: 'Ваш кошик', total: 'Разом', currency: '₺', namePlaceholder: "Ваше ім'я", commentPlaceholder: 'Коментар до замовлення (колір, параметри)', submitBtn: 'Замовити через WhatsApp 💬', emptyCart: 'Ваш кошик порожній!', handmadeBadge: 'Ручна робота'
             },
             ru: {
+                storyLink: 'История',
                 heroTitle: 'Магия пряжи и уютные вещи',
                 heroDesc: 'Здравствуйте! Меня зовут Ирина. Я создаю уникальные изделия ручной работы: вязаные игрушки, шопперы и рюкзаки из полиэфирного шнура, ажурные салфетки и стильные косынки.',
                 whyTitle: 'Почему выбирают Irina’s Yarn Magic',
@@ -1302,6 +1328,7 @@
             currentLang = lang;
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.innerText.toLowerCase() === lang));
             const t = translations[lang];
+            document.getElementById('txt-story-link').innerHTML = `<i class="fa-solid fa-feather-pointed"></i> ${t.storyLink}`;
             document.getElementById('txt-hero-title').innerText = t.heroTitle;
             document.getElementById('txt-why-title').innerText = t.whyTitle;
             document.getElementById('feat-1-title').innerText = t.feat1Title;
@@ -1494,7 +1521,7 @@
 
         // Запуск при загрузке
         renderProducts();
-     </script></script>
+     </script>
 
     <!-- Модальное окно для увеличения фото -->
     <div id="imageModal" class="image-modal" onclick="closeImageModal()">
@@ -1533,4 +1560,3 @@
     </script>    
 </body>
 </html>
-
