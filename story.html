@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История Irina’s Yarn Magic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-cream: #FDF8F5;
+            --bg-blush: #F8ECE6;
+            --rose-soft: #EBD3CB;
+            --rose-accent: #B86B74;
+            --rose-deep: #6E343B;
+            --ink-main: #3A292C;
+            --ink-muted: #755E62;
+            --white: #FFFFFF;
+            --shadow-soft: 0 14px 36px rgba(110, 52, 59, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--ink-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(253, 248, 245, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #EFE0D8;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--rose-deep);
+        }
+
+        .brand-logo-svg {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 0.95;
+            color: var(--rose-deep);
+        }
+
+        .brand-title span {
+            display: block;
+            font-size: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--ink-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 18px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--rose-soft);
+            color: var(--rose-deep);
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #F4E6DF;
+            padding: 3px;
+            border-radius: 20px;
+            border: 1px solid #E5CFC5;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 9px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: var(--rose-accent);
+            color: var(--white);
+        }
+
+        .cart-pill {
+            position: relative;
+            background: transparent;
+            border: 1px solid #E5CFC5;
+            color: var(--rose-deep);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .cart-pill:hover {
+            background: var(--rose-soft);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--rose-accent);
+            color: var(--white);
+            font-size: 0.68rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        /* Hero Banner with Story Title */
+        .story-hero {
+            position: relative;
+            background: linear-gradient(120deg, #F7EAE4 0%, #FDF8F5 55%, #F4E2DA 100%);
+            overflow: hidden;
+        }
+
+        .story-hero-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            min-height: 460px;
+            position: relative;
+        }
+
+        .hero-photo-frame {
+            position: relative;
+            height: 460px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 72%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to right, rgba(0,0,0,1) 72%, rgba(0,0,0,0) 100%);
+        }
+
+        .hero-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            cursor: zoom-in;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-photo-frame img:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-title-side {
+            padding: 40px 5% 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-script-title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(46px, 5.2vw, 72px);
+            font-weight: 700;
+            color: var(--rose-deep);
+            line-height: 1.02;
+            margin-bottom: 14px;
+        }
+
+        .hero-script-title span {
+            display: block;
+            font-size: clamp(42px, 4.6vw, 64px);
+        }
+
+        .hero-sub-caption {
+            font-size: 0.95rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-main);
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .hero-flourish {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--rose-accent);
+            font-size: 14px;
+        }
+
+        .hero-flourish::before,
+        .hero-flourish::after {
+            content: "";
+            width: 65px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--rose-accent));
+        }
+
+        .hero-flourish::after {
+            background: linear-gradient(to left, transparent, var(--rose-accent));
+        }
+
+        .wave-divider {
+            display: block;
+            width: 100%;
+            height: 54px;
+            margin-top: -1px;
+        }
+
+        /* Main Story Container */
+        .story-container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 16px 5% 60px;
+        }
+
+        .story-block-top {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 34px;
+        }
+
+        .lead-heading {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(34px, 3.8vw, 48px);
+            font-weight: 700;
+            color: var(--rose-deep);
+            line-height: 1.12;
+            margin-bottom: 8px;
+        }
+
+        .lead-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            color: var(--rose-accent);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .arch-photo-wrap {
+            background: var(--white);
+            padding: 10px;
+            border-radius: 170px 170px 28px 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid #EFE0D8;
+            max-width: 430px;
+            margin: 0 auto;
+        }
+
+        .arch-photo-wrap img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 162px 162px 22px 22px;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .story-copy p {
+            font-size: 0.97rem;
+            color: var(--ink-main);
+            margin-bottom: 16px;
+            line-height: 1.75;
+        }
+
+        .story-copy p strong {
+            color: var(--rose-deep);
+            font-weight: 700;
+        }
+
+        /* 4 Pillars Row */
+        .pillars-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 34px 0 38px;
+            text-align: center;
+        }
+
+        .pillar-item {
+            background: var(--white);
+            border: 1px solid #F0E2DA;
+            border-radius: 20px;
+            padding: 18px 12px;
+            box-shadow: 0 6px 20px rgba(110, 52, 59, 0.04);
+            transition: transform 0.25s ease;
+        }
+
+        .pillar-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .pillar-circle {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background: #F6E4DE;
+            color: var(--rose-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .pillar-label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            line-height: 1.3;
+        }
+
+        /* Lower Story Block */
+        .story-block-bottom {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .philosophy-banner {
+            background: #F6E6E0;
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin: 22px 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #EBD4CC;
+        }
+
+        .philosophy-heart {
+            font-size: 32px;
+            color: var(--rose-deep);
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .philosophy-text {
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--ink-main);
+            line-height: 1.45;
+        }
+
+        .closing-italic {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.24rem;
+            color: var(--ink-main);
+            margin: 18px 0 22px;
+            line-height: 1.5;
+        }
+
+        .signature-block {
+            margin-top: 14px;
+        }
+
+        .signature-script {
+            font-family: 'Caveat', cursive;
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--rose-deep);
+            line-height: 1.05;
+        }
+
+        .signature-role {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            margin-top: 4px;
+        }
+
+        /* Right Collage Card */
+        .collage-card {
+            background: var(--white);
+            border: 1px solid #EFE0D8;
+            border-radius: 28px;
+            padding: 16px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .collage-main-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 20px;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .collage-tag-badge {
+            margin-top: -28px;
+            margin-left: auto;
+            margin-right: 12px;
+            width: fit-content;
+            position: relative;
+            z-index: 3;
+            background: #FBF1EC;
+            border: 1px dashed var(--rose-accent);
+            border-radius: 14px;
+            padding: 10px 18px;
+            box-shadow: 0 8px 20px rgba(110, 52, 59, 0.1);
+            font-family: 'Caveat', cursive;
+            font-size: 23px;
+            color: var(--rose-deep);
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .collage-footer-row {
+            margin-top: 14px;
+            padding: 10px 8px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .made-in-ankara {
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--rose-deep);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ankara-silhouette {
+            height: 44px;
+            width: auto;
+            color: var(--rose-accent);
+            opacity: 0.7;
+        }
+
+        /* Lightbox */
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(35, 22, 24, 0.85);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        .image-modal img {
+            max-width: 92%;
+            max-height: 90%;
+            border-radius: 14px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        @media (max-width: 960px) {
+            .story-hero-inner,
+            .story-block-top,
+            .story-block-bottom {
+                grid-template-columns: 1fr;
+            }
+            .hero-photo-frame {
+                height: 360px;
+                -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+                mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+            }
+            .hero-title-side {
+                padding: 20px 5% 36px;
+            }
+            .pillars-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .nav-menu {
+                gap: 8px;
+            }
+            .nav-link {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            .arch-photo-wrap img {
+                height: 270px;
+            }
+            .collage-main-img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">
+            <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="36" r="16" fill="#F2D7CE" stroke="#7A3E46" stroke-width="2"/>
+                <path d="M16 29C23 33 34 33 45 27" stroke="#7A3E46" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M15 39C25 43 36 41 46 36" stroke="#7A3E46" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M21 48C29 49 38 47 44 43" stroke="#7A3E46" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="12" y1="48" x2="52" y2="14" stroke="#7A3E46" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="18" y1="13" x2="50" y2="49" stroke="#7A3E46" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M50 18C52 15 56 15 57 18C58 21 53 24 50 26C47 24 42 21 43 18C44 15 48 15 50 18Z" fill="#C2737D"/>
+            </svg>
+            <div class="brand-title">Irina’s<span>Yarn Magic</span></div>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link" id="nav-home"><i class="fa-solid fa-house" style="font-size: 0.78rem; margin-right: 4px;"></i> Главная</a>
+            <a href="index.html#catalog-section" class="nav-link" id="nav-catalog">Каталог <i class="fa-solid fa-chevron-down" style="font-size: 0.68rem;"></i></a>
+            <a href="#story-top" class="nav-link active" id="nav-about">О мастере</a>
+            <a href="index.html#story-section" class="nav-link" id="nav-reviews">Отзывы</a>
+            <a href="https://wa.me/380637391183" target="_blank" class="nav-link" id="nav-contacts">Контакты</a>
+        </nav>
+
+        <div class="header-right">
+            <div class="lang-switcher">
+                <button class="lang-btn" onclick="setLang('tr')">TR</button>
+                <button class="lang-btn" onclick="setLang('ua')">UA</button>
+                <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+            </div>
+            <a href="index.html#catalog-section" class="cart-pill" title="Корзина">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Story Hero Banner -->
+    <section class="story-hero" id="story-top">
+        <div class="story-hero-inner">
+            <div class="hero-photo-frame">
+                <img src="story-process.png" alt="Ирина за вязанием ажурного узора" onerror="this.onerror=null; this.src='f1.jpeg';">
+            </div>
+            <div class="hero-title-side">
+                <h1 class="hero-script-title" id="hero-title">История<span>Irina’s Yarn Magic</span></h1>
+                <p class="hero-sub-caption" id="hero-caption">СОЗДАЮ С ЛЮБОВЬЮ ДЛЯ ВАШЕГО УЮТА ♡</p>
+                <div class="hero-flourish"><i class="fa-regular fa-heart"></i></div>
+            </div>
+        </div>
+        <svg class="wave-divider" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,24 C320,72 680,0 1040,38 C1230,58 1350,26 1440,14 L1440,70 L0,70 Z" fill="#FDF8F5"/>
+        </svg>
+    </section>
+
+    <!-- Story Body -->
+    <main class="story-container">
+        <div class="story-block-top">
+            <div>
+                <h2 class="lead-heading" id="lead-title">У каждой вещи<br>есть своя история…</h2>
+                <div class="lead-sub" id="lead-sub">Моя начинается<br>с одной петельки… ♡</div>
+                <div class="arch-photo-wrap">
+                    <img src="story-shrek-fiona.png" alt="Ирина с вязаными игрушками Шреком и Фионой" onerror="this.onerror=null; this.src='f1.jpeg';">
+                </div>
+            </div>
+
+            <div class="story-copy">
+                <p id="p1">Привет! Меня зовут <strong>Ирина</strong>, и я — создательница <strong>Irina’s Yarn Magic</strong>.</p>
+                <p id="p2">Для меня вязание — это гораздо больше, чем просто создание вещей из пряжи. Это возможность превращать обычные нити в нечто особенное: уютные аксессуары, милые игрушки, стильные сумки и маленькие детали, которые делают повседневную жизнь красивее.</p>
+                <p id="p3">Так появилась идея <strong>Irina’s Yarn Magic</strong> — моего собственного пространства творчества, где каждая работа создаётся вручную, с вниманием к деталям и любовью к своему делу.</p>
+            </div>
+        </div>
+
+        <!-- 4 Values Row -->
+        <div class="pillars-row">
+            <div class="pillar-item">
+                <div class="pillar-circle"><i class="fa-regular fa-heart"></i></div>
+                <div class="pillar-label" id="pillar-1">Ручная работа</div>
+            </div>
+            <div class="pillar-item">
+                <div class="pillar-circle"><i class="fa-regular fa-gem"></i></div>
+                <div class="pillar-label" id="pillar-2">Уникальный дизайн</div>
+            </div>
+            <div class="pillar-item">
+                <div class="pillar-circle"><i class="fa-solid fa-gift"></i></div>
+                <div class="pillar-label" id="pillar-3">Идеальный подарок</div>
+            </div>
+            <div class="pillar-item">
+                <div class="pillar-circle"><i class="fa-regular fa-face-smile"></i></div>
+                <div class="pillar-label" id="pillar-4">С любовью к деталям</div>
+            </div>
+        </div>
+
+        <!-- Lower Story & Workshop Photo -->
+        <div class="story-block-bottom">
+            <div class="story-copy">
+                <p id="p4">Я верю, что <strong>вещи ручной работы</strong> обладают особенным <strong>характером</strong>. В них нет случайных деталей: каждый цвет, каждая текстура и каждая петелька становятся частью общей истории.</p>
+                <p id="p5">Сегодня я создаю свои изделия в <strong>Анкаре</strong>, вдохновляясь <strong>красотой</strong> простых вещей, сочетаниями цветов и новыми идеями. Мне нравится экспериментировать, придумывать собственные решения и превращать вдохновение в настоящие изделия.</p>
+
+                <div class="philosophy-banner">
+                    <div class="philosophy-heart"><i class="fa-regular fa-heart"></i></div>
+                    <div class="philosophy-text" id="philosophy-text">Моя философия проста:<br>не создавать больше, а создавать с душой.</div>
+                </div>
+
+                <p id="p6">Я хочу, чтобы сумочка радовала вас каждый день, игрушка становилась особенным подарком, а маленький аксессуар добавлял немного магии в обычные моменты жизни.</p>
+
+                <p class="closing-italic" id="closing-italic">Спасибо, что заглянули в мой маленький творческий мир и стали частью истории Irina’s Yarn Magic ♡</p>
+
+                <div class="signature-block">
+                    <div class="signature-script" id="sig-name">С теплом, Ирина ♡</div>
+                    <div class="signature-role" id="sig-role">Создательница Irina’s Yarn Magic</div>
+                </div>
+            </div>
+
+            <div class="collage-card">
+                <img src="story-workshop.png" alt="Ирина за рабочим столом с вязаными игрушками и пряжей" class="collage-main-img" onerror="this.onerror=null; this.src='f1.jpeg';">
+                <div class="collage-tag-badge" id="badge-text">Handmade<br>with love.<br>Made to be special. ♡</div>
+                <div class="collage-footer-row">
+                    <div class="made-in-ankara" id="made-ankara">Made in Ankara ♡</div>
+                    <svg class="ankara-silhouette" viewBox="0 0 140 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 50H132" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M22 50V38H34V50M25 38L28 28L31 38" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M52 50C52 38 66 38 66 50M59 39V32" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M96 50V14L99 10L102 14V50M92 22H106L104 28H94L92 22Z" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal" onclick="closeModal()">
+        <img id="modalImg" src="" alt="Фото истории">
+    </div>
+
+    <script>
+        const i18n = {
+            ru: {
+                navHome: 'Главная', navCatalog: 'Каталог', navAbout: 'О мастере', navReviews: 'Отзывы', navContacts: 'Контакты',
+                heroTitle: 'История<span>Irina’s Yarn Magic</span>',
+                heroCaption: 'СОЗДАЮ С ЛЮБОВЬЮ ДЛЯ ВАШЕГО УЮТА ♡',
+                leadTitle: 'У каждой вещи<br>есть своя история…',
+                leadSub: 'Моя начинается<br>с одной петельки… ♡',
+                p1: 'Привет! Меня зовут <strong>Ирина</strong>, и я — создательница <strong>Irina’s Yarn Magic</strong>.',
+                p2: 'Для меня вязание — это гораздо больше, чем просто создание вещей из пряжи. Это возможность превращать обычные нити в нечто особенное: уютные аксессуары, милые игрушки, стильные сумки и маленькие детали, которые делают повседневную жизнь красивее.',
+                p3: 'Так появилась идея <strong>Irina’s Yarn Magic</strong> — моего собственного пространства творчества, где каждая работа создаётся вручную, с вниманием к деталям и любовью к своему делу.',
+                p4: 'Я верю, что <strong>вещи ручной работы</strong> обладают особенным <strong>характером</strong>. В них нет случайных деталей: каждый цвет, каждая текстура и каждая петелька становятся частью общей истории.',
+                p5: 'Сегодня я создаю свои изделия в <strong>Анкаре</strong>, вдохновляясь <strong>красотой</strong> простых вещей, сочетаниями цветов и новыми идеями. Мне нравится экспериментировать, придумывать собственные решения и превращать вдохновение в настоящие изделия.',
+                philosophy: 'Моя философия проста:<br>не создавать больше, а создавать с душой.',
+                p6: 'Я хочу, чтобы сумочка радовала вас каждый день, игрушка становилась особенным подарком, а маленький аксессуар добавлял немного магии в обычные моменты жизни.',
+                closing: 'Спасибо, что заглянули в мой маленький творческий мир и стали частью истории Irina’s Yarn Magic ♡',
+                sigName: 'С теплом, Ирина ♡',
+                sigRole: 'Создательница Irina’s Yarn Magic',
+                badge: 'Handmade<br>with love.<br>Made to be special. ♡',
+                madeAnkara: 'Made in Ankara ♡',
+                pillars: ['Ручная работа', 'Уникальный дизайн', 'Идеальный подарок', 'С любовью к деталям']
+            },
+            ua: {
+                navHome: 'Головна', navCatalog: 'Каталог', navAbout: 'Про майстриню', navReviews: 'Відгуки', navContacts: 'Контакти',
+                heroTitle: 'Історія<span>Irina’s Yarn Magic</span>',
+                heroCaption: 'СТВОРЮЮ З ЛЮБОВ’Ю ДЛЯ ВАШОГО ЗАТИШКУ ♡',
+                leadTitle: 'У кожної речі<br>є своя історія…',
+                leadSub: 'Моя починається<br>з однієї петельки… ♡',
+                p1: 'Привіт! Мене звати <strong>Ірина</strong>, і я — авторка <strong>Irina’s Yarn Magic</strong>.',
+                p2: 'Для мене в’язання — це набагато більше, ніж просто створення речей із пряжі. Це можливість перетворювати звичайні нитки на щось особливе: затишні аксесуари, милі іграшки, стильні сумки та маленькі деталі, які роблять щоденне життя красивішим.',
+                p3: 'Так з’явилася ідея <strong>Irina’s Yarn Magic</strong> — мого власного простору творчості, де кожна робота створюється вручну, з увагою до деталей і любов’ю до своєї справи.',
+                p4: 'Я вірю, що <strong>речі ручної роботи</strong> мають особливий <strong>характер</strong>. У них немає випадкових деталей: кожен колір, кожна текстура та кожна петелька стають частиною спільної історії.',
+                p5: 'Сьогодні я створюю свої вироби в <strong>Анкарі</strong>, надихаючись <strong>красою</strong> простих речей, поєднаннями кольорів і новими ідеями. Мені подобається експериментувати, придумувати власні рішення та перетворювати натхнення на справжні вироби.',
+                philosophy: 'Моя філософія проста:<br>не створювати більше, а створювати з душею.',
+                p6: 'Я хочу, щоб сумочка чи рюкзак радували вас щодня, іграшка ставала особливим подарунком, а маленький аксесуар додавав трохи магії у звичайні моменти життя.',
+                closing: 'Дякую, що зазирнули до мого маленького творчого світу та стали частиною історії Irina’s Yarn Magic ♡',
+                sigName: 'З теплом, Ірина ♡',
+                sigRole: 'Авторка Irina’s Yarn Magic',
+                badge: 'Handmade<br>with love.<br>Made to be special. ♡',
+                madeAnkara: 'Made in Ankara ♡',
+                pillars: ['Ручна робота', 'Унікальний дизайн', 'Ідеальний подарунок', 'З любов’ю до деталей']
+            },
+            tr: {
+                navHome: 'Ana Sayfa', navCatalog: 'Katalog', navAbout: 'Hakkımda', navReviews: 'Yorumlar', navContacts: 'İletişim',
+                heroTitle: 'Hikâyesi<span>Irina’s Yarn Magic</span>',
+                heroCaption: 'SİZİN RAHATLIĞINIZ İÇİN SEVGİYLE ÜRETİYORUM ♡',
+                leadTitle: 'Her parçanın<br>kendi hikâyesi vardır…',
+                leadSub: 'Benimki tek bir<br>ilmekle başlıyor… ♡',
+                p1: 'Merhaba! Ben <strong>Irina</strong>, <strong>Irina’s Yarn Magic</strong>’in yaratıcısıyım.',
+                p2: 'Benim için örgü örmek, ipliklerden eşya yapmaktan çok daha fazlası. Sıradan iplikleri özel parçalara dönüştürme sanatı: sıcak aksesuarlar, sevimli oyuncaklar, şık çantalar ve günlük hayatı güzelleştiren küçük dokunuşlar.',
+                p3: '<strong>Irina’s Yarn Magic</strong> fikri de böyle doğdu — her işin elde, detaylara özen gösterilerek ve sevgiyle üretildiği kendi yaratıcı dünyam.',
+                p4: 'El emeği ürünlerin kendine özgü bir <strong>karaktere</strong> sahip olduğuna inanıyorum. Onlarda tesadüf yoktur: her renk, her doku ve her ilmek ortak bir <strong>hikâyenin</strong> parçasına dönüşür.',
+                p5: 'Bugün <strong>Ankara</strong>’da, sade güzelliklerden, renk uyumlarından ve yeni fikirlerden ilham alarak üretiyorum. Denemeyi, kendi çözümlerimi bulmayı ve ilhamı gerçek tasarımlara dönüştürmeyi seviyorum.',
+                philosophy: 'Felsefem çok sade:<br>daha fazla üretmek değil, ruhla üretmek.',
+                p6: 'Bir çantanın sizi her gün mutlu etmesini, bir oyuncağın özel bir hediyeye dönüşmesini ve küçük bir aksesuarın sıradan anlara biraz sihir katmasını istiyorum.',
+                closing: 'Küçük yaratıcı dünyama uğradığınız ve Irina’s Yarn Magic hikâyesinin bir parçası olduğunuz için teşekkür ederim ♡',
+                sigName: 'Sevgiyle, Irina ♡',
+                sigRole: 'Irina’s Yarn Magic’in yaratıcısı',
+                badge: 'Handmade<br>with love.<br>Made to be special. ♡',
+                madeAnkara: 'Made in Ankara ♡',
+                pillars: ['El Yapımı', 'Özgün Tasarım', 'Harika Hediye', 'Detaylara Sevgiyle']
+            }
+        };
+
+        function setLang(lang) {
+            const d = i18n[lang];
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.innerText.toLowerCase() === lang));
+            document.getElementById('nav-home').innerHTML = `<i class="fa-solid fa-house" style="font-size: 0.78rem; margin-right: 4px;"></i> ${d.navHome}`;
+            document.getElementById('nav-catalog').innerHTML = `${d.navCatalog} <i class="fa-solid fa-chevron-down" style="font-size: 0.68rem;"></i>`;
+            document.getElementById('nav-about').innerText = d.navAbout;
+            document.getElementById('nav-reviews').innerText = d.navReviews;
+            document.getElementById('nav-contacts').innerText = d.navContacts;
+            document.getElementById('hero-title').innerHTML = d.heroTitle;
+            document.getElementById('hero-caption').innerText = d.heroCaption;
+            document.getElementById('lead-title').innerHTML = d.leadTitle;
+            document.getElementById('lead-sub').innerHTML = d.leadSub;
+            document.getElementById('p1').innerHTML = d.p1;
+            document.getElementById('p2').innerHTML = d.p2;
+            document.getElementById('p3').innerHTML = d.p3;
+            document.getElementById('p4').innerHTML = d.p4;
+            document.getElementById('p5').innerHTML = d.p5;
+            document.getElementById('philosophy-text').innerHTML = d.philosophy;
+            document.getElementById('p6').innerHTML = d.p6;
+            document.getElementById('closing-italic').innerText = d.closing;
+            document.getElementById('sig-name').innerText = d.sigName;
+            document.getElementById('sig-role').innerText = d.sigRole;
+            document.getElementById('badge-text').innerHTML = d.badge;
+            document.getElementById('made-ankara').innerText = d.madeAnkara;
+            d.pillars.forEach((txt, idx) => {
+                document.getElementById(`pillar-${idx + 1}`).innerText = txt;
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'IMG' && !e.target.closest('#imageModal')) {
+                document.getElementById('modalImg').src = e.target.src;
+                document.getElementById('imageModal').style.display = 'flex';
+            }
+        });
+    </script>
+</body>
+</html>
