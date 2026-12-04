@@ -1210,11 +1210,9 @@
                 }
             }
         ];
-
-        let cart = [];
+ let cart = [];
         let currentImageIndices = {};
-
-        function setLanguage(lang) {
+ function setLanguage(lang) {
             currentLang = lang;
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.innerText.toLowerCase() === lang));
             const t = translations[lang];
@@ -1445,7 +1443,8 @@
             }
         }
     });
-    </script>
+     setLanguage(currentLang);
+    </script>    
 </body>
 </html>
 
