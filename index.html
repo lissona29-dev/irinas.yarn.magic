@@ -897,6 +897,10 @@
                 <span id="cat-napkins">Серветки</span>
             </div>
         </div>
+        <div class="category-card" onclick="filterProducts('keychains', this)">
+                    <div class="category-icon-wrap"><i class="fa-solid fa-key"></i></div>
+                    <span id="cat-keychains">Брелочки</span>
+                </div>
     </section>
 
     <!-- Catalog Section -->
@@ -954,7 +958,7 @@
             trustCareTitle: 'Bakım Önerileri ve Net Koşullar',
             trustCareDesc: 'İp, kordon veya oyuncağın formunu koruyarak uzun ömürlü kullanmanız için bakım tüyoları paylaşıyorum; renk ve ölçü detaylarını baştan netleştiriyoruz.',
                 selectCategory: 'Kategori Seçiniz',
-                cartBtn: 'Sepet', catAll: 'Tümü', catShoppers: 'Çantalar & Sırt Çantaları', catAmigurumi: 'Amigurumi', catNapkins: 'Peçeteler', catKerchiefs: 'Eşarplar',
+                cartBtn: 'Sepet', catAll: 'Tümü', catShoppers: 'Çantalar & Sırt Çantaları', catAmigurumi: 'Amigurumi', catNapkins: 'Peçeteler', catKerchiefs: 'Eşarplar','Anahtarlıklar',
                 addToCart: 'Ekle', cartTitle: 'Sepetiniz', total: 'Toplam', currency: '₺', namePlaceholder: 'Adınız', commentPlaceholder: 'Sipariş notunuz (renk, ölçü vb.)', submitBtn: 'WhatsApp ile Sipariş Ver 💬', emptyCart: 'Sepetiniz boş!', handmadeBadge: 'El Yapımı'
             },
             ua: {
@@ -980,8 +984,8 @@
             trustCareTitle: 'Поради з догляду та чесні умови',
             trustCareDesc: 'Підкажу, як делікатно доглядати за шнуром, пряжею чи іграшкою, щоб річ довго тішила. Усі деталі повтору та кольору узгоджуємо до старту роботи.',
                 selectCategory: 'Оберіть розділ каталогу',
-                cartBtn: 'Кошик', catAll: 'Усі товари', catShoppers: 'Сумки і рюкзаки', catAmigurumi: 'Амігурумі', catNapkins: 'Серветки', catKerchiefs: 'Косинки',
-                addToCart: '+ Кошик', cartTitle: 'Ваш кошик', total: 'Разом', currency: '₺', namePlaceholder: "Ваше ім'я", commentPlaceholder: 'Коментар до замовлення (колір, параметри)', submitBtn: 'Замовити через WhatsApp 💬', emptyCart: 'Ваш кошик порожній!', handmadeBadge: 'Ручна робота'
+                cartBtn: 'Кошик', catAll: 'Усі товари', catShoppers: 'Сумки і рюкзаки', catAmigurumi: 'Амігурумі', catNapkins: 'Серветки', catKerchiefs: 'Косинки',catKeychains: 'Брелочки',
+  addToCart: '+ Кошик', cartTitle: 'Ваш кошик', total: 'Разом', currency: '₺', namePlaceholder: "Ваше ім'я", commentPlaceholder: 'Коментар до замовлення (колір, параметри)', submitBtn: 'Замовити через WhatsApp 💬', emptyCart: 'Ваш кошик порожній!', handmadeBadge: 'Ручна робота'
             },
             ru: {
                 heroTitle: 'Магия пряжи и уютные вещи',
@@ -1004,7 +1008,7 @@
             trustCareTitle: 'Уход за изделием и честные условия',
             trustCareDesc: 'Подскажу, как бережно ухаживать за шнуром, пряжей или игрушкой, чтобы вещь долго радовала. Все детали повтора и оттенка согласуем до начала работы.',
                 selectCategory: 'Выберите раздел каталога',
-                cartBtn: 'Корзина', catAll: 'Все товары', catShoppers: 'Сумки и рюкзаки', catAmigurumi: 'Амигуруми', catNapkins: 'Салфетки', catKerchiefs: 'Косынки',
+                cartBtn: 'Корзина', catAll: 'Все товары', catShoppers: 'Сумки и рюкзаки', catAmigurumi: 'Амигуруми', catNapkins: 'Салфетки', catKerchiefs: 'Косынки',catKeychains: 'Брелочки',
                 addToCart: '+ Корзина', cartTitle: 'Ваша корзина', total: 'Итого', currency: '₺', namePlaceholder: 'Ваше имя', commentPlaceholder: 'Комментарий к заказу (цвет, параметры)', submitBtn: 'Заказать через WhatsApp 💬', emptyCart: 'Ваша корзина пуста!', handmadeBadge: 'Ручная работа'
             }
         };
@@ -1138,7 +1142,63 @@
                     ru: 'Невероятно мягкий и яркий плюшевый Стич ручной работы (30 см).'
                 }
             },
-
+/* БРЕЛОЧКИ */
+        {
+            id: 101, category: 'keychains', price: 250,
+            images: ['IMG20260909081230.jpg', 'IMG20260908230157.jpg', 'IMG20260908230203.jpg'],
+            name: {
+                tr: 'Büyük Yeşil Gözlü Peluş Kedi Anahtarlık',
+                ua: 'Плюшевий котик із великими зеленими очима — брелок',
+                ru: 'Плюшевый котик с большими зелёными глазами — брелок'
+            },
+            desc: {
+                tr: 'İçinizi ısıtacak kocaman yeşil gözlü, yumuşacık el örgüsü kedi. Çantanıza veya anahtarlığınıza her baktığınızda gülümseten tatlı bir detay.',
+                ua: 'Ніжний плюшевий котик ручної роботи з виразними зеленими очима. Маленький антистрес і теплий акцент, який щодня підніматиме настрій на сумці чи ключах.',
+                ru: 'Нежный плюшевый котик ручной работы с выразительными зелёными глазами. Маленький антистресс и тёплый акцент, который каждый день поднимает настроение на сумке или ключах.'
+            }
+        },
+        {
+            id: 102, category: 'keychains', price: 250,
+            images: ['IMG20260304234800.jpg', 'IMG20260304234150.jpg'],
+            name: {
+                tr: 'Zincirli Sevimli Tilki Anahtarlık',
+                ua: 'Рудий лисеня-брелок на ланцюжку',
+                ru: 'Рыжий лисёнок-брелок на цепочке'
+            },
+            desc: {
+                tr: 'Altın tonlu zincirli sevimli el örgüsü tilki. Hem anahtarları kolayca bulmanızı sağlar hem de çantaya veya sırt çantasına tatlı bir karakter katar.',
+                ua: 'Характерний лисеня ручної роботи на ланцюжку з кільцем. З ним ключі легко знайти в сумці, а рюкзак чи сумочка одразу мають живий і затишний вигляд.',
+                ru: 'Характерный лисёнок ручной работы на цепочке с кольцом. С ним ключи легко найти в сумке, а рюкзак или сумочка сразу выглядят живо и уютно.'
+            }
+        },
+        {
+            id: 103, category: 'keychains', price: 250,
+            images: ['IMG20260907235314.jpg', 'IMG20260907235551.jpg', 'IMG20260907235557.jpg'],
+            name: {
+                tr: 'Pembe Yanaklı Sevimli Dinozor Anahtarlık',
+                ua: 'Зелений динозаврик із рожевими щічками — брелок',
+                ru: 'Зелёный динозаврик с розовыми щёчками — брелок'
+            },
+            desc: {
+                tr: 'Minik sırt detayı ve pembe yanaklarıyla neşeli el örgüsü dinozor. Sıradan bir hediyeyi bile unutulmaz kılan tatlı ve özgün bir sürpriz.',
+                ua: 'Кумедний зелений динозаврик із рожевими щічками та гребінцем — милий подарунок для тих, хто любить незвичайні речі з характером.',
+                ru: 'Забавный зелёный динозаврик с розовыми щёчками и гребешком — милый подарок для тех, кто любит необычные вещи с характером.'
+            }
+        },
+        {
+            id: 104, category: 'keychains', price: 250,
+            images: ['IMG_20260820_233313.jpg', 'IMG_20260820_233330.jpg'],
+            name: {
+                tr: 'Puantiyeli Fiyonklu Beyaz Tavşan Anahtarlık',
+                ua: 'Білий зайчик у бантику в горошок — брелок',
+                ru: 'Белый зайчик в бантике в горошек — брелок'
+            },
+            desc: {
+                tr: 'Mavi puantiyeli fiyonku ve uzun kulaklarıyla zarif el örgüsü tavşan. Çanta, sırt çantası veya hediye paketi için çok şık bir dokunuş.',
+                ua: 'Ніжний білий зайчик із блакитним бантиком у горошок. Виглядає як готовий теплий комплімент — чудово пасує до сумки, рюкзака або подарунка.',
+                ru: 'Нежный белый зайчик в голубом бантике в горошек. Выглядит как готовый тёплый комплимент — отлично смотрится на сумке, рюкзаке или в дополнение к подарку.'
+            }
+        },
             /* КОСЫНКИ */
             {
                 id: 2, category: 'kerchiefs', price: 500,
@@ -1186,6 +1246,7 @@
             document.getElementById('cat-amigurumi').innerText = t.catAmigurumi;
             document.getElementById('cat-kerchiefs').innerText = t.catKerchiefs;
             document.getElementById('cat-napkins').innerText = t.catNapkins;
+            document.getElementById('cat-keychains').innerText = t.catKeychains;
 
             document.getElementById('txt-cart-title').innerText = t.cartTitle;
             document.getElementById('txt-total').innerText = t.total;
