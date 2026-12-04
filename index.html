@@ -1014,6 +1014,77 @@
 
         /* Список товаров (Только ваш фирменный рюкзак, амигуруми и косынки) */
         const products = [
+            /* САЛФЕТКИ */
+          {
+                id: 201, category: 'napkins', price: 650,
+                images: ['napkin-square-1.jpg'],
+                name: {
+                    tr: 'Kare Geometrik Ajurlu El Örgüsü Masa / Sehpa Örtüsü',
+                    ua: 'Квадратна ажурна серветка ручної роботи',
+                    ru: 'Квадратная ажурная салфетка ручной работы'
+                },
+                desc: {
+                    tr: 'Sehpa, konsol veya masa üzerinde zarif bir odak noktası oluşturan, özenli ilmek işçiliğiyle hazırlanmış el örgüsü ajurlu parça. Evi sıcak ve düzenli gösterir.',
+                    ua: 'Витончена ажурна серветка ручної роботи з чіткою геометрією візерунка. Миттєво додає затишку комоду, журнальному чи обідньому столу та робить інтер’єр завершеним.',
+                    ru: 'Изящная ажурная салфетка ручной работы с чёткой геометрией узора. Мгновенно добавляет тепла комоду, журнальному или обеденному столику и делает интерьер завершённым.'
+                }
+            },
+            {
+                id: 202, category: 'napkins', price: 550,
+                images: ['napkin-brown-1.jpg'],
+                name: {
+                    tr: 'Kahverengi Çiçek Motifli El Örgüsü Dantel Örtü',
+                    ua: 'Шоколадна ажурна серветка «Квітковий мотив»',
+                    ru: 'Шоколадная ажурная салфетка «Цветочный мотив»'
+                },
+                desc: {
+                    tr: 'Derin kahverengi tonu ve belirgin çiçek formuyla modern ve klasik dekorlara karakter katan el örgüsü parça. Sehpa veya komodin üzerinde şık durur.',
+                    ua: 'Глибокий шоколадний відтінок та виразний квітковий центр створюють стильний акцент у кімнаті. Чудово виглядає на світлій поверхні комода чи столика та привертає увагу деталями.',
+                    ru: 'Глубокий шоколадный оттенок и выразительный цветочный центр создают стильный акцент в комнате. Отлично смотрится на светлой поверхности комода или столика и цепляет деталями.'
+                }
+            },
+            {
+                id: 203, category: 'napkins', price: 750,
+                images: ['napkin-large-1.jpg', 'napkin-large-2.jpg'],
+                name: {
+                    tr: 'Büyük Boy Ajurlu El Örgüsü Konsol / Sehpa Örtüsü',
+                    ua: 'Велика ажурна серветка-накидка ручної роботи',
+                    ru: 'Большая ажурная салфетка-накидка ручной работы'
+                },
+                desc: {
+                    tr: 'Geniş formu ve zengin dantel dokusuyla konsol veya masa üstünü yumuşatan özel el emeği parça. Günlük kullanımda da özel sunumlarda da zarif görünür.',
+                    ua: 'Великий розмір і насичений ажурний малюнок дозволяють красиво оформити комод або столик. Виглядає ніжно, охайно й додає дому того самого «живого» тепла.',
+                    ru: 'Крупный размер и насыщенный ажурный рисунок позволяют красиво оформить комод или столик. Выглядит нежно, аккуратно и добавляет дому того самого «живого» тепла.'
+                }
+            },
+            {
+                id: 204, category: 'napkins', price: 650,
+                images: ['napkin-fan-1.jpg'],
+                name: {
+                    tr: 'Yelpaze Kenarlı Ajurlu El Örgüsü Dekoratif Örtü',
+                    ua: 'Ажурна серветка з віяловим краєм',
+                    ru: 'Ажурная салфетка с веерным краем'
+                },
+                desc: {
+                    tr: 'Yelpaze motifli kenarları ve dengeli örgü dokusuyla hem sade hem gösterişli el yapımı parça. Ev dekorunu tamamlayan sıcak bir detay.',
+                    ua: 'Виразна сітка та об’ємний віяловий край створюють легкий, повітряний рельєф. Гарний варіант для затишного оновлення кімнати або душевного подарунка.',
+                    ru: 'Выразительная сетка и объёмный веерный край создают лёгкий, воздушный рельеф. Хороший вариант для уютного обновления комнаты или душевного подарка.'
+                }
+            },
+            {
+                id: 205, category: 'napkins', price: 850,
+                images: ['napkin-spiral-1.jpg', 'napkin-spiral-2.jpg'],
+                name: {
+                    tr: 'Sarmal Merkezli Ananas Desenli El Örgüsü Örtü',
+                    ua: 'Ажурна серветка зі спіральним центром та «ананасами»',
+                    ru: 'Ажурная салфетка со спиральным центром и «ананасами»'
+                },
+                desc: {
+                    tr: 'Sarmal merkezi ve ananas motifleriyle dikkat çeken, emek yoğun el örgüsü dekoratif örtü. Masa ve konsol sunumlarına zarif bir klasik hava katar.',
+                    ua: 'Складна й ефектна робота: закручений центр плавно переходить у візерунок «ананас». Така річ одразу притягує погляд і підкреслює цінність справжнього ручного в’язання.',
+                    ru: 'Сложная и эффектная работа: закрученный центр плавно переходит в узор «ананас». Такая вещь сразу притягивает взгляд и подчёркивает ценность настоящего ручного вязания.'
+                }
+            },
             /* СУМКИ И РЮКЗАКИ */
             {
                 id: 9, category: 'shoppers', price: 1700,
@@ -1209,6 +1280,20 @@
                     ru: 'Невероятно женственная и утонченная ажурная косынка-шаль с большими пайетками.'
                 }
             }
+            {
+                id: 206, category: 'kerchiefs', price: 650,
+                images: ['kerchief-web-1.jpg', 'kerchief-web-2.jpg', 'kerchief-web-3.jpg'],
+                name: {
+                    tr: 'Payetli Ağ Örgü Şık Aksesuar / Şal',
+                    ua: 'Ажурна накидка-косинка «Павутинка» з паєтками',
+                    ru: 'Ажурная накидка-косынка «Паутинка» с пайетками'
+                },
+                desc: {
+                    tr: 'İnce ışıltılı payet detaylarıyla hareket kazanan, el örgüsü ağ dokulu şık parça. Kombinlere hafiflik ve özgün bir stil katar.',
+                    ua: 'Легкий ажурний візерунок із делікатним блиском паєток додає образу фактури та жіночності. Чудово поєднується з базовим одягом і робить образ помітнішим.',
+                    ru: 'Лёгкий ажурный узор с деликатным блеском пайеток добавляет образу фактуры и женственности. Отлично сочетается с базовой одеждой и делает образ более выразительным.'
+                }
+            },
         ];
  let cart = [];
         let currentImageIndices = {};
