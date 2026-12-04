@@ -454,6 +454,13 @@
             display: block;
             line-height: 1.2;
         }
+        .trust-extra-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    text-align: left;
+}
 
         /* Catalog Section */
         .catalog {
@@ -842,6 +849,29 @@
                 <i class="fa-brands fa-whatsapp"></i> Написати майстру
             </a>
         </div>
+        <div class="trust-extra-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <div class="feature-text">
+                    <h4 id="trust-del-title">Доставка по Анкарі та Туреччині</h4>
+                    <p id="trust-del-desc">Зручна передача в Анкарі за домовленістю або відправка поштою/кур'єром. Готові речі — у найближчі дні, індивідуальне замовлення — після узгодження термінів.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-video"></i></div>
+                <div class="feature-text">
+                    <h4 id="trust-proc-title">Реальний процес у соцмережах</h4>
+                    <p id="trust-proc-desc">Показую деталі петель, матеріали та готовий результат у відео — ви заздалегідь бачите реальний вигляд і якість кожного виробу.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                <div class="feature-text">
+                    <h4 id="trust-care-title">Поради з догляду та чесні умови</h4>
+                    <p id="trust-care-desc">Підкажу, як делікатно доглядати за шнуром, пряжею чи іграшкою, щоб річ довго тішила. Усі деталі повтору та кольору узгоджуємо до старту роботи.</p>
+                </div>
+            </div>
+        </div>
     </section>
     <section class="categories-section">
         <h2 class="section-title-main" id="txt-select-category">Оберіть розділ каталогу</h2>
@@ -917,6 +947,12 @@
                 feat4Desc: 'İstediğiniz çanta, oyuncak veya aksesuarı dilediğiniz renk ve ölçüde özel olarak örüyorum',
                 featCustomNote: 'Farklı bir renk veya ölçü mü istiyorsunuz? Sadece yazın, sizin için özel olarak öreyim!',
                 featCustomBtn: 'Ustaya Yazın',
+                trustDelTitle: 'Ankara ve Türkiye Geneli Teslimat',
+            trustDelDesc: 'Ankara içinde anlaşmalı teslim veya kargo/kurye gönderimi. Hazır ürünler kısa sürede, özel siparişler belirlenen sürede hazırlanır.',
+            trustProcTitle: 'Sosyal Medyada Gerçek Süreç',
+            trustProcDesc: 'İlmek detaylarını, iplikleri ve bitmiş ürünleri videolarda paylaşıyorum; her parçanın gerçek dokusunu ve kalitesini önceden görebilirsiniz.',
+            trustCareTitle: 'Bakım Önerileri ve Net Koşullar',
+            trustCareDesc: 'İp, kordon veya oyuncağın formunu koruyarak uzun ömürlü kullanmanız için bakım tüyoları paylaşıyorum; renk ve ölçü detaylarını baştan netleştiriyoruz.',
                 selectCategory: 'Kategori Seçiniz',
                 cartBtn: 'Sepet', catAll: 'Tümü', catShoppers: 'Çantalar & Sırt Çantaları', catAmigurumi: 'Amigurumi', catNapkins: 'Peçeteler', catKerchiefs: 'Eşarplar',
                 addToCart: 'Ekle', cartTitle: 'Sepetiniz', total: 'Toplam', currency: '₺', namePlaceholder: 'Adınız', commentPlaceholder: 'Sipariş notunuz (renk, ölçü vb.)', submitBtn: 'WhatsApp ile Sipariş Ver 💬', emptyCart: 'Sepetiniz boş!', handmadeBadge: 'El Yapımı'
@@ -935,6 +971,14 @@
                 feat4Desc: "Зв'яжу будь-яку сумку, іграшку чи аксесуар у вашому улюбленому кольорі та потрібному розмірі",
                 featCustomNote: "Бажаєте інший колір чи розмір? Просто напишіть про це майстру — і я зв'яжу виріб спеціально для вас!",
                 featCustomBtn: 'Написати майстру',
+               
+                
+                trustDelTitle: 'Доставка по Анкарі та Туреччині',
+            trustDelDesc: "Зручна передача в Анкарі за домовленістю або відправка поштою/кур'єром. Готові речі — у найближчі дні, індивідуальне замовлення — після узгодження термінів.",
+            trustProcTitle: 'Реальний процес у соцмережах',
+            trustProcDesc: 'Показую деталі петель, матеріали та готовий результат у відео — ви заздалегідь бачите реальний вигляд і якість кожного виробу.',
+            trustCareTitle: 'Поради з догляду та чесні умови',
+            trustCareDesc: 'Підкажу, як делікатно доглядати за шнуром, пряжею чи іграшкою, щоб річ довго тішила. Усі деталі повтору та кольору узгоджуємо до старту роботи.',
                 selectCategory: 'Оберіть розділ каталогу',
                 cartBtn: 'Кошик', catAll: 'Усі товари', catShoppers: 'Сумки і рюкзаки', catAmigurumi: 'Амігурумі', catNapkins: 'Серветки', catKerchiefs: 'Косинки',
                 addToCart: '+ Кошик', cartTitle: 'Ваш кошик', total: 'Разом', currency: '₺', namePlaceholder: "Ваше ім'я", commentPlaceholder: 'Коментар до замовлення (колір, параметри)', submitBtn: 'Замовити через WhatsApp 💬', emptyCart: 'Ваш кошик порожній!', handmadeBadge: 'Ручна робота'
@@ -953,6 +997,12 @@
                 feat4Desc: 'Свяжу любую сумку, игрушку или аксессуар в вашем любимом цвете и нужном размере',
                 featCustomNote: 'Хотите другой цвет или размер? Просто напишите об этом мастеру — и я свяжу изделие специально для вас!',
                 featCustomBtn: 'Написать мастеру',
+                trustDelTitle: 'Доставка по Анкаре и Турции',
+            trustDelDesc: 'Удобная передача в Анкаре по договоренности или отправка почтой/курьером. Готовые изделия — в ближайшие дни, заказ — после согласования сроков.',
+            trustProcTitle: 'Живой процесс в соцсетях',
+            trustProcDesc: 'Показываю детали петель, материалы и готовый результат в видео — вы заранее видите реальный вид и качество каждого изделия.',
+            trustCareTitle: 'Уход за изделием и честные условия',
+            trustCareDesc: 'Подскажу, как бережно ухаживать за шнуром, пряжей или игрушкой, чтобы вещь долго радовала. Все детали повтора и оттенка согласуем до начала работы.',
                 selectCategory: 'Выберите раздел каталога',
                 cartBtn: 'Корзина', catAll: 'Все товары', catShoppers: 'Сумки и рюкзаки', catAmigurumi: 'Амигуруми', catNapkins: 'Салфетки', catKerchiefs: 'Косынки',
                 addToCart: '+ Корзина', cartTitle: 'Ваша корзина', total: 'Итого', currency: '₺', namePlaceholder: 'Ваше имя', commentPlaceholder: 'Комментарий к заказу (цвет, параметры)', submitBtn: 'Заказать через WhatsApp 💬', emptyCart: 'Ваша корзина пуста!', handmadeBadge: 'Ручная работа'
@@ -1121,6 +1171,12 @@
             document.getElementById('feat-4-desc').innerText = t.feat4Desc;
             document.getElementById('feat-custom-note').innerText = t.featCustomNote;
             document.getElementById('feat-custom-btn').innerHTML = `<i class="fa-brands fa-whatsapp"></i> ${t.featCustomBtn}`;
+            document.getElementById('trust-del-title').innerText = t.trustDelTitle;
+            document.getElementById('trust-del-desc').innerText = t.trustDelDesc;
+            document.getElementById('trust-proc-title').innerText = t.trustProcTitle;
+            document.getElementById('trust-proc-desc').innerText = t.trustProcDesc;
+            document.getElementById('trust-care-title').innerText = t.trustCareTitle;
+            document.getElementById('trust-care-desc').innerText = t.trustCareDesc;
             document.getElementById('txt-hero-desc').innerText = t.heroDesc;
             document.getElementById('txt-select-category').innerText = t.selectCategory;
             document.getElementById('txt-cart-btn').innerText = t.cartBtn;
@@ -1332,5 +1388,4 @@
     </script>
 </body>
 </html>
-</body>
-</html>
+
