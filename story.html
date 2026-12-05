@@ -512,6 +512,103 @@
             opacity: 0.7;
         }
 
+
+        /* Reviews Section */
+        .reviews-section {
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px dashed #E5CFC5;
+            scroll-margin-top: 90px;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .reviews-script-title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(38px, 4.2vw, 54px);
+            font-weight: 700;
+            color: var(--rose-deep);
+            line-height: 1.05;
+            margin-bottom: 8px;
+        }
+
+        .reviews-sub {
+            font-size: 0.92rem;
+            color: var(--ink-muted);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .review-card {
+            background: var(--white);
+            border: 1px solid #EFE0D8;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(110, 52, 59, 0.13);
+        }
+
+        .review-img-box {
+            width: 100%;
+            height: 290px;
+            background: var(--bg-blush);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .review-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.35s ease;
+        }
+
+        .review-card:hover .review-img-box img {
+            transform: scale(1.03);
+        }
+
+        .review-card-caption {
+            padding: 13px 16px;
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--rose-deep);
+            background: var(--white);
+            border-top: 1px solid #F4E6DF;
+        }
+
+        @media (max-width: 960px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            .review-img-box {
+                height: 260px;
+            }
+        }
+
         /* Lightbox */
         .image-modal {
             display: none;
@@ -589,7 +686,7 @@
             <a href="index.html" class="nav-link" id="nav-home"><i class="fa-solid fa-house" style="font-size: 0.78rem; margin-right: 4px;"></i> Главная</a>
             <a href="index.html#catalog-section" class="nav-link" id="nav-catalog">Каталог <i class="fa-solid fa-chevron-down" style="font-size: 0.68rem;"></i></a>
             <a href="#story-top" class="nav-link active" id="nav-about">О мастере</a>
-            <a href="index.html#story-section" class="nav-link" id="nav-reviews">Отзывы</a>
+            <a href="#reviews-section" class="nav-link" id="nav-reviews">Отзывы</a>
             <a href="https://wa.me/380637391183" target="_blank" class="nav-link" id="nav-contacts">Контакты</a>
         </nav>
 
@@ -696,6 +793,79 @@
                 </div>
             </div>
         </div>
+
+        <!-- Customer Reviews Gallery -->
+        <section class="reviews-section" id="reviews-section">
+            <div class="reviews-header">
+                <h2 class="reviews-script-title" id="reviews-title">Отзывы покупателей ♡</h2>
+                <p class="reviews-sub" id="reviews-sub">Нажмите на скриншот переписки, чтобы открыть его крупнее</p>
+            </div>
+
+            <div class="reviews-grid">
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-1.jpg" alt="Отзыв о вязаном шопере и безрукавке" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-1">Вязаный шопер и тёплая безрукавка</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-2.jpg" alt="Отзыв о вязаных тапочках для мамы" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-2">Вязаные тапочки для мамы</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-3.jpg" alt="Отзыв о тёплом вязаном свитере" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-3">Тёплый вязаный свитер</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-4.jpg" alt="Отзыв об игрушках на заказ" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-4">Игрушки ручной работы на заказ</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-5.jpg" alt="Отзыв о плюшевых игрушках" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-5">Плюшевые игрушки для всей семьи</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-6.jpg" alt="Отзыв об игрушке Котико-Мишка" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-6">Любимая игрушка «Котико-Мишка»</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-7.jpg" alt="Благодарность за изделие ручной работы" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-7">Благодарность за заказ и тёплые слова</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-8.jpg" alt="Отзыв об игрушках олень и снеговик" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-8">Новогодние игрушки: олень и снеговик</div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-img-box">
+                        <img src="review-9.jpg" alt="Переписка по заказу сумки из шнура" loading="lazy">
+                    </div>
+                    <div class="review-card-caption" id="rev-cap-9">Сумка из полиэфирного шнура</div>
+                </article>
+            </div>
+        </section>
     </main>
 
     <!-- Image Modal -->
@@ -723,7 +893,20 @@
                 sigRole: 'Создательница Irina’s Yarn Magic',
                 badge: 'Handmade<br>with love.<br>Made to be special. ♡',
                 madeAnkara: 'Made in Ankara ♡',
-                pillars: ['Ручная работа', 'Уникальный дизайн', 'Идеальный подарок', 'С любовью к деталям']
+                pillars: ['Ручная работа', 'Уникальный дизайн', 'Идеальный подарок', 'С любовью к деталям'],
+                reviewsTitle: 'Отзывы покупателей ♡',
+                reviewsSub: 'Нажмите на скриншот переписки, чтобы открыть его крупнее',
+                revCaps: [
+                    'Вязаный шопер и тёплая безрукавка',
+                    'Вязаные тапочки для мамы',
+                    'Тёплый вязаный свитер',
+                    'Игрушки ручной работы на заказ',
+                    'Плюшевые игрушки для всей семьи',
+                    'Любимая игрушка «Котико-Мишка»',
+                    'Благодарность за заказ и тёплые слова',
+                    'Новогодние игрушки: олень и снеговик',
+                    'Сумка из полиэфирного шнура'
+                ]
             },
             ua: {
                 navHome: 'Головна', navCatalog: 'Каталог', navAbout: 'Про майстриню', navReviews: 'Відгуки', navContacts: 'Контакти',
@@ -743,7 +926,20 @@
                 sigRole: 'Авторка Irina’s Yarn Magic',
                 badge: 'Handmade<br>with love.<br>Made to be special. ♡',
                 madeAnkara: 'Made in Ankara ♡',
-                pillars: ['Ручна робота', 'Унікальний дизайн', 'Ідеальний подарунок', 'З любов’ю до деталей']
+                pillars: ['Ручна робота', 'Унікальний дизайн', 'Ідеальний подарунок', 'З любов’ю до деталей'],
+                reviewsTitle: 'Відгуки покупців ♡',
+                reviewsSub: 'Натисніть на скріншот листування, щоб відкрити його більшим',
+                revCaps: [
+                    'В’язаний шопер і тепла безрукавка',
+                    'В’язані капці для мами',
+                    'Теплий в’язаний светр',
+                    'Іграшки ручної роботи на замовлення',
+                    'Плюшеві іграшки для всієї родини',
+                    'Улюблена іграшка «Котико-Мишка»',
+                    'Подяка за замовлення та теплі слова',
+                    'Новорічні іграшки: олень і сніговик',
+                    'Сумка з поліефірного шнура'
+                ]
             },
             tr: {
                 navHome: 'Ana Sayfa', navCatalog: 'Katalog', navAbout: 'Hakkımda', navReviews: 'Yorumlar', navContacts: 'İletişim',
@@ -763,7 +959,20 @@
                 sigRole: 'Irina’s Yarn Magic’in yaratıcısı',
                 badge: 'Handmade<br>with love.<br>Made to be special. ♡',
                 madeAnkara: 'Made in Ankara ♡',
-                pillars: ['El Yapımı', 'Özgün Tasarım', 'Harika Hediye', 'Detaylara Sevgiyle']
+                pillars: ['El Yapımı', 'Özgün Tasarım', 'Harika Hediye', 'Detaylara Sevgiyle'],
+                reviewsTitle: 'Müşteri Yorumları ♡',
+                reviewsSub: 'Daha yakından okumak için ekran görüntüsüne tıklayın',
+                revCaps: [
+                    'Örgü shopper çanta ve sıcak süveter',
+                    'Anne için örgü terlikler',
+                    'Sıcak el örgüsü kazak',
+                    'Özel sipariş el yapımı oyuncaklar',
+                    'Tüm aile için peluş oyuncaklar',
+                    'En sevilen oyuncak «Kıtiko-Mişka»',
+                    'Sipariş teşekkürü ve güzel sözler',
+                    'Yılbaşı oyuncakları: geyik ve kardan adam',
+                    'Kordon iplikten örgü çanta'
+                ]
             }
         };
 
@@ -793,6 +1002,11 @@
             document.getElementById('made-ankara').innerText = d.madeAnkara;
             d.pillars.forEach((txt, idx) => {
                 document.getElementById(`pillar-${idx + 1}`).innerText = txt;
+            });
+            document.getElementById('reviews-title').innerText = d.reviewsTitle;
+            document.getElementById('reviews-sub').innerText = d.reviewsSub;
+            d.revCaps.forEach((txt, idx) => {
+                document.getElementById(`rev-cap-${idx + 1}`).innerText = txt;
             });
         }
 
