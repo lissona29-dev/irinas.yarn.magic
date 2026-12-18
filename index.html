@@ -485,6 +485,27 @@
 }
 
         /* Catalog Section */
+        .category-thumb-wrap {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 10px auto;
+    border: 2px solid #F0E4DE;
+    background: #F7ECE8;
+    box-shadow: 0 4px 12px rgba(194, 115, 125, 0.14);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.category-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.category-card:hover .category-thumb-wrap,
+.category-card.active-cat .category-thumb-wrap {
+    border-color: rgba(255, 255, 255, 0.9);
+}
         .catalog {
             max-width: 1300px;
             margin: 20px auto 70px;
@@ -899,30 +920,36 @@
     <section class="categories-section">
         <h2 class="section-title-main" id="txt-select-category">Оберіть розділ каталогу</h2>
         <div class="categories-grid">
-            <div class="category-card active-cat" onclick="filterProducts('all', this)">
-                <div class="category-icon-wrap"><i class="fa-solid fa-border-all"></i></div>
-                <span id="cat-all">Усі товари</span>
-            </div>
-            <div class="category-card" onclick="filterProducts('shoppers', this)">
-                <div class="category-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></div>
-                <span id="cat-shoppers">Сумки і рюкзаки</span>
-            </div>
-            <div class="category-card" onclick="filterProducts('amigurumi', this)">
-                <div class="category-icon-wrap"><i class="fa-solid fa-hippo"></i></div>
+            <div class="category-card active-cat" onclick="filterProducts('amigurumi', this)">
+                <div class="category-thumb-wrap">
+                    <img src="bear-heart-main.jpg" alt="Амігурумі">
+                </div>
                 <span id="cat-amigurumi">Амігурумі</span>
             </div>
+            <div class="category-card" onclick="filterProducts('shoppers', this)">
+                <div class="category-thumb-wrap">
+                    <img src="backpack_choco1.jpg" alt="Сумки і рюкзаки">
+                </div>
+                <span id="cat-shoppers">Сумки і рюкзаки</span>
+            </div>
             <div class="category-card" onclick="filterProducts('kerchiefs', this)">
-                <div class="category-icon-wrap"><i class="fa-solid fa-gem"></i></div>
+                <div class="category-thumb-wrap">
+                    <img src="kerchief1.jpg" alt="Косинки">
+                </div>
                 <span id="cat-kerchiefs">Косинки</span>
             </div>
             <div class="category-card" onclick="filterProducts('napkins', this)">
-                <div class="category-icon-wrap"><i class="fa-solid fa-house"></i></div>
+                <div class="category-thumb-wrap">
+                    <img src="napkin-large-1.jpg" alt="Серветки">
+                </div>
                 <span id="cat-napkins">Серветки</span>
             </div>
             <div class="category-card" onclick="filterProducts('keychains', this)">
-                    <div class="category-icon-wrap"><i class="fa-solid fa-key"></i></div>
-                    <span id="cat-keychains">Брелочки</span>
+                <div class="category-thumb-wrap">
+                    <img src="keychain-bear-1.jpg" alt="Брелочки">
                 </div>
+                <span id="cat-keychains">Брелочки</span>
+            </div>
         </div>
          </section>
 <!-- Catalog Section -->
@@ -1683,12 +1710,7 @@
     // 3. Автоматический клик по любой картинке товара на сайте
     document.addEventListener('click', function(e) {
         // Если кликнули на картинку (и это не сама картинка внутри модального окна)
-        if (e.target.tagName === 'IMG' && !e.target.closest('#imageModal')) {
-            const imgSrc = e.target.src;
-            if (imgSrc) {
-                openImageModal(imgSrc);
-            }
-        }
+        if (e.target.tagName === 'IMG' && !e.target.closest('#imageModal') && !e.target.closest('.category-card')) {
     });
      setLanguage(currentLang);
     </script>    
