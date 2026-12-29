@@ -1875,12 +1875,12 @@
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, history })
+        body: JSON.stringify({ type: "chat", message: text, history: history.slice(0, -1) })
       });
       const data = await res.json();
       const reply = data.reply || data.response || data.message || data.error || "Ответ получен.";
       pending.textContent = reply;
-      history.push({ role: "assistant", content: reply });
+      history.push({ role: "assistant", text: reply });
     } catch (err) {
       pending.textContent = "Не удалось связаться с ассистентом. Попробуйте чуть позже.";
     } finally {
