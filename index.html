@@ -1870,7 +1870,13 @@
     input.disabled = true;
 
     const pending = addMessage("Печатаю...", "bot");
-
+async function typeIntoElement(el, text) {
+  el.textContent = "";
+  for (const ch of text) {
+    el.textContent += ch;
+    await new Promise((r) => setTimeout(r, 14));
+  }
+}
     try {
       const res = await fetch(WORKER_URL, {
         method: "POST",
@@ -1879,10 +1885,10 @@
       });
       const data = await res.json();
       const reply = data.reply || data.response || data.message || data.error || "Ответ получен.";
-      pending.textContent = reply;
+      await typeIntoElement(pending, reply);
       history.push({ role: "assistant", text: reply });
     } catch (err) {
-      pending.textContent = "Не удалось связаться с ассистентом. Попробуйте чуть позже.";
+      await typeIntoElement(pending, "Не удалось связаться с ассистентом. Попробуйте чуть позже.");
     } finally {
       input.disabled = false;
       input.focus();
