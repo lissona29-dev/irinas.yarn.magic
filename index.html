@@ -1711,6 +1711,183 @@
         if (e.target.tagName === 'IMG' && !e.target.closest('#imageModal') && !e.target.closest('.category-card')) {
     });
      setLanguage(currentLang);
-    </script>    
-</body>
-</html>
+    </script>
+    <!-- Irina's Yarn Magic Chat Widget -->
+<style>
+  #yarn-chat-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    background: #6b4c3b;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font: 600 14px/1.2 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  }
+  #yarn-chat-box {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 76px;
+    width: min(360px, calc(100vw - 32px));
+    max-height: 70vh;
+    z-index: 9999;
+    background: #fffaf5;
+    border: 1px solid #e2d3c5;
+    border-radius: 16px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    flex-direction: column;
+    font: 14px/1.45 system-ui, -apple-system, sans-serif;
+    color: #2b211b;
+  }
+  #yarn-chat-box.open {
+    display: flex;
+  }
+  #yarn-chat-header {
+    background: #6b4c3b;
+    color: #fff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+  #yarn-chat-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #yarn-chat-messages {
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .yarn-msg {
+    padding: 9px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .yarn-msg.user {
+    align-self: flex-end;
+    background: #6b4c3b;
+    color: #fff;
+  }
+  .yarn-msg.bot {
+    align-self: flex-start;
+    background: #f1e6dc;
+    color: #2b211b;
+  }
+  #yarn-chat-form {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    border-top: 1px solid #e2d3c5;
+    background: #fff;
+  }
+  #yarn-chat-input {
+    flex: 1;
+    border: 1px solid #d4c2b2;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: inherit;
+    outline: none;
+  }
+  #yarn-chat-send {
+    background: #6b4c3b;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font: 600 inherit;
+    cursor: pointer;
+  }
+</style>
+
+<button id="yarn-chat-btn" type="button">Чат с мастером</button>
+
+<div id="yarn-chat-box" aria-live="polite">
+  <div id="yarn-chat-header">
+    <span>Irina’s Yarn Magic</span>
+    <button id="yarn-chat-close" type="button" aria-label="Закрыть">&times;</button>
+  </div>
+  <div id="yarn-chat-messages">
+    <div class="yarn-msg bot">Здравствуйте! Подскажу по игрушкам, брелочкам и заказу в Анкаре.</div>
+  </div>
+  <form id="yarn-chat-form">
+    <input id="yarn-chat-input" type="text" placeholder="Напишите вопрос или заказ..." required />
+    <button id="yarn-chat-send" type="submit">Отправить</button>
+  </form>
+</div>
+
+<script>
+(() => {
+  const WORKER_URL = "https://irina-chat.lissona29.workers.dev";
+  const btn = document.getElementById("yarn-chat-btn");
+  const box = document.getElementById("yarn-chat-box");
+  const closeBtn = document.getElementById("yarn-chat-close");
+  const form = document.getElementById("yarn-chat-form");
+  const input = document.getElementById("yarn-chat-input");
+  const messages = document.getElementById("yarn-chat-messages");
+  const history = [];
+
+  btn.addEventListener("click", () => {
+    box.classList.toggle("open");
+    if (box.classList.contains("open")) input.focus();
+  });
+
+  closeBtn.addEventListener("click", () => box.classList.remove("open"));
+
+  function addMessage(text, role) {
+    const div = document.createElement("div");
+    div.className = "yarn-msg " + role;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    history.push({ role: "user", content: text });
+    input.value = "";
+    input.disabled = true;
+
+    const pending = addMessage("Печатаю...", "bot");
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, history })
+      });
+      const data = await res.json();
+      const reply = data.reply || data.response || data.message || data.error || "Ответ получен.";
+      pending.textContent = reply;
+      history.push({ role: "assistant", content: reply });
+    } catch (err) {
+      pending.textContent = "Не удалось связаться с ассистентом. Попробуйте чуть позже.";
+    } finally {
+      input.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
+</body> 
