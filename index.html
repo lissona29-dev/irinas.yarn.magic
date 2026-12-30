@@ -1935,11 +1935,11 @@ async function typeIntoElement(el, text) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-          type: "chat",
-          message: text,
-          lang: (window.currentLang || currentLang || "ua"),
-          history: history.slice(0, -1)
-        })
+       type: "chat",
+       message: text,
+       lang: (window.currentLang || currentLang || "ua"),
+       history: history.slice(0, -1)
+     });
       const data = await res.json();
       const reply = data.reply || data.response || data.message || data.error || "Ответ получен.";
       await typeIntoElement(pending, reply);
@@ -1968,6 +1968,5 @@ async function typeIntoElement(el, text) {
     });
   }
 })();
-  
-</script>
+  </script>
 </body> 
