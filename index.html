@@ -1930,16 +1930,17 @@ async function typeIntoElement(el, text) {
     await new Promise((r) => setTimeout(r, 14));
   }
 }
-    try {
+   try {
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-       type: "chat",
-       message: text,
-       lang: (window.currentLang || currentLang || "ua"),
-       history: history.slice(0, -1)
-     });
+        body: JSON.stringify({
+          type: "chat",
+          message: text,
+          lang: (window.currentLang || currentLang || "ua"),
+          history: history.slice(0, -1)
+        })
+      });
       const data = await res.json();
       const reply = data.reply || data.response || data.message || data.error || "Ответ получен.";
       await typeIntoElement(pending, reply);
@@ -1949,8 +1950,10 @@ async function typeIntoElement(el, text) {
     } finally {
       input.disabled = false;
       input.focus();
-    });
- setTimeout(() => {
+    }
+  });
+
+  setTimeout(() => {
     if (!teaser || box.classList.contains("open")) return;
     updateTeaserText();
     teaser.classList.add("is-visible");
