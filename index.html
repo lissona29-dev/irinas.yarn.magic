@@ -1716,6 +1716,30 @@ document.addEventListener('click', function(e) {
     </script>
     <!-- Irina's Yarn Magic Chat Widget -->
 <style>
+    #yarn-chat-teaser {
+    position: fixed;
+    right: 20px;
+    bottom: 76px;
+    z-index: 9998;
+    max-width: 260px;
+    background: #fff;
+    color: #4a3525;
+    border: 1px solid rgba(107, 76, 59, 0.2);
+    border-radius: 16px 16px 4px 16px;
+    padding: 10px 14px;
+    font: 500 13px/1.35 system-ui, -apple-system, sans-serif;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  #yarn-chat-teaser.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
   #yarn-chat-btn {
     position: fixed;
     right: 20px;
@@ -1817,7 +1841,7 @@ document.addEventListener('click', function(e) {
     cursor: pointer;
   }
 </style>
-
+<div id="yarn-chat-teaser" role="button" tabindex="0"></div>
 <button id="yarn-chat-btn" type="button">Чат с мастером</button>
 
 <div id="yarn-chat-box" aria-live="polite">
@@ -1844,14 +1868,41 @@ document.addEventListener('click', function(e) {
   const input = document.getElementById("yarn-chat-input");
   const messages = document.getElementById("yarn-chat-messages");
   const history = [];
+const teaser = document.getElementById("yarn-chat-teaser");
+  const teasers = {
+    ua: "Привіт! Підказати ціни в лірах чи оформити замовлення в Анкарі?",
+    tr: "Merhaba! Ankara içi teslimat veya fiyatlar hakkında yardımcı olayım mı?",
+    ru: "Привет! Подсказать цены в лирах или оформить заказ в Анкаре?"
+  };
+  let hideTeaserTimer = null;
 
+  function updateTeaserText() {
+    if (!teaser) return;
+    const lang = (window.currentLang || currentLang || "ua").toLowerCase();
+    teaser.textContent = teasers[lang] || teasers.ua;
+  }
+
+  function hideTeaser() {
+    if (!teaser) return;
+    teaser.classList.remove("is-visible");
+    clearTimeout(hideTeaserTimer);
+  }
+
+  function syncChatButton() {
+    const isOpen = box.classList.contains("open");
+    btn.style.display = isOpen ? "none" : "block";
+    if (isOpen) hideTeaser();
+  }
   btn.addEventListener("click", () => {
     box.classList.toggle("open");
+    syncChatButton();
     if (box.classList.contains("open")) input.focus();
   });
 
-  closeBtn.addEventListener("click", () => box.classList.remove("open"));
-
+  closeBtn.addEventListener("click", () => {
+    box.classList.remove("open");
+    syncChatButton();
+  });
   function addMessage(text, role) {
     const div = document.createElement("div");
     div.className = "yarn-msg " + role;
@@ -1883,8 +1934,12 @@ async function typeIntoElement(el, text) {
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "chat", message: text, history: history.slice(0, -1) })
-      });
+      body: JSON.stringify({
+          type: "chat",
+          message: text,
+          lang: (window.currentLang || currentLang || "ua"),
+          history: history.slice(0, -1)
+        })
       const data = await res.json();
       const reply = data.reply || data.response || data.message || data.error || "Ответ получен.";
       await typeIntoElement(pending, reply);
@@ -1895,7 +1950,24 @@ async function typeIntoElement(el, text) {
       input.disabled = false;
       input.focus();
     }
-  });
+ setTimeout(() => {
+    if (!teaser || box.classList.contains("open")) return;
+    updateTeaserText();
+    teaser.classList.add("is-visible");
+    hideTeaserTimer = setTimeout(hideTeaser, 7500);
+  }, 2500);
+
+  window.addEventListener("yarn-lang-change", updateTeaserText);
+
+  if (teaser) {
+    teaser.addEventListener("click", () => {
+      hideTeaser();
+      box.classList.add("open");
+      syncChatButton();
+      input.focus();
+    });
+  }
 })();
+  
 </script>
 </body> 
