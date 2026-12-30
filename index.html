@@ -1704,13 +1704,13 @@
             modal.style.display = 'none';
         }
     }
-
-    // 3. Автоматический клик по любой картинке товара на сайте
-    document.addEventListener('click', function(e) {
-        // Если кликнули на картинку (и это не сама картинка внутри модального окна)
-        if (e.target.tagName === 'IMG' && !e.target.closest('#imageModal') && !e.target.closest('.category-card')) {
+document.addEventListener('click', function(e) {
+        const img = e.target.closest('img');
+        if (!img || img.closest('#imageModal') || img.closest('.category-card') || img.closest('.logo')) return;
+        if (img.classList.contains('product-img') || img.classList.contains('thumb-img')) {
+            openImageModal(img.src);
+        }
     });
-     setLanguage(currentLang);
     </script>
     <!-- Irina's Yarn Magic Chat Widget -->
 <style>
