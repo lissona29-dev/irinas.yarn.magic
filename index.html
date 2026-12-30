@@ -1949,7 +1949,7 @@ async function typeIntoElement(el, text) {
     } finally {
       input.disabled = false;
       input.focus();
-    }
+    });
  setTimeout(() => {
     if (!teaser || box.classList.contains("open")) return;
     updateTeaserText();
