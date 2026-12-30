@@ -1485,8 +1485,10 @@
         ];
  let cart = [];
         let currentImageIndices = {};
- function setLanguage(lang) {
-            currentLang = lang;
+function setLanguage(lang) {
+    currentLang = lang;
+    window.currentLang = lang;
+    window.dispatchEvent(new CustomEvent('yarn-lang-change', { detail: lang }));
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.innerText.toLowerCase() === lang));
             const t = translations[lang];
             document.getElementById('txt-story-link').innerHTML = `<i class="fa-solid fa-feather-pointed"></i> ${t.storyLink}`;
